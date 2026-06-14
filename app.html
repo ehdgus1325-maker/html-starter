@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>광고영상 클립 프롬프트 생성기</title>
+    <meta
+      name="description"
+      content="광고 영상 링크를 넣으면 주요 장면별 AI 영상생성 프롬프트를 자동으로 만들어 줍니다. 내 제품과 인물을 그대로 반영합니다."
+    />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/water.css@2/out/water.min.css" />
+    <link rel="stylesheet" href="/styles.css" />
+    <script defer src="/_vercel/insights/script.js"></script>
+  </head>
+  <body>
+    <header class="page-head">
+      <h1>🎬 광고영상 클립 프롬프트 생성기</h1>
+      <p class="lead">
+        광고 영상 링크나 파일을 넣으면 주요 장면별로 나눠 <strong>AI 영상생성 프롬프트</strong>를 만들어 드려요.
+        내 제품 사진과 인물 레퍼런스를 올리면 그 제품과 인물이 그대로 영상에 등장하도록 반영합니다.
+      </p>
+    </header>
+
+    <main>
+      <!-- ===== 입력 폼 ===== -->
+      <form id="form" class="card">
+        <!-- 입력 방식 -->
+        <fieldset>
+          <legend>1. 분석할 광고 영상</legend>
+          <div class="tabs" role="tablist">
+            <button type="button" class="tab active" data-mode="url" role="tab">동영상 링크</button>
+            <button type="button" class="tab" data-mode="file" role="tab">파일 업로드</button>
+          </div>
+
+          <div id="panel-url" class="panel">
+            <label for="videoUrl">YouTube 링크 또는 동영상 URL</label>
+            <input
+              type="url"
+              id="videoUrl"
+              placeholder="https://www.youtube.com/watch?v=..."
+              autocomplete="off"
+            />
+            <small class="hint">공개된 YouTube 영상 또는 mp4/mov/webm 직접 링크를 넣어 주세요.</small>
+          </div>
+
+          <div id="panel-file" class="panel hidden">
+            <label for="videoFile" class="drop-zone" id="dropZone">
+              <span id="dropText">동영상 파일을 끌어다 놓거나 클릭해서 선택하세요</span>
+              <input type="file" id="videoFile" accept="video/*" hidden />
+            </label>
+            <small class="hint">mp4, mov, webm 등. 너무 긴 영상은 분석에 시간이 더 걸려요.</small>
+          </div>
+        </fieldset>
+
+        <!-- 제품 사진 -->
+        <fieldset>
+          <legend>2. 제품 사진 <span class="opt">(선택, 여러 장 가능)</span></legend>
+          <label for="productFiles" class="upload-btn">제품 사진 추가</label>
+          <input type="file" id="productFiles" accept="image/*" multiple hidden />
+          <div id="productPreviews" class="thumb-grid"></div>
+          <small class="hint">올린 제품이 영상 속 제품으로 그대로 등장하도록 프롬프트에 반영합니다.</small>
+        </fieldset>
+
+        <!-- 인물 레퍼런스 -->
+        <fieldset>
+          <legend>3. 인물 레퍼런스 시트 <span class="opt">(선택)</span></legend>
+          <label for="personFile" class="upload-btn">인물 이미지 선택</label>
+          <input type="file" id="personFile" accept="image/*" hidden />
+          <div id="personPreview" class="thumb-grid"></div>
+          <small class="hint">이 인물이 영상의 출연자로 등장하도록 프롬프트에 반영합니다.</small>
+        </fieldset>
+
+        <!-- 플랫폼 -->
+        <fieldset>
+          <legend>4. 사용할 영상 생성 도구</legend>
+          <select id="platform">
+            <option value="veo">Veo (Google)</option>
+            <option value="runway">Runway (Gen-3)</option>
+            <option value="kling">Kling</option>
+            <option value="sora">Sora (OpenAI)</option>
+            <option value="generic" selected>일반 (어디서나 사용)</option>
+          </select>
+          <small class="hint">선택한 도구에 맞는 프롬프트 형식으로 출력합니다. 결과는 영어·한국어 둘 다 제공돼요.</small>
+        </fieldset>
+
+        <button type="submit" id="submitBtn" class="primary">분석 시작</button>
+        <p id="formError" class="error hidden"></p>
+      </form>
+
+      <!-- ===== 로딩 ===== -->
+      <section id="loading" class="card center hidden">
+        <div class="spinner" aria-hidden="true"></div>
+        <p id="loadingStep" class="loading-step">영상을 분석하고 있어요…</p>
+        <p class="hint">영상 길이에 따라 최대 1~2분 정도 걸릴 수 있어요. 잠시만 기다려 주세요.</p>
+      </section>
+
+      <!-- ===== 결과 ===== -->
+      <section id="results" class="hidden">
+        <div class="results-head">
+          <div>
+            <h2>장면별 프롬프트</h2>
+            <p id="summary" class="summary"></p>
+          </div>
+          <div class="results-actions">
+            <span id="platformBadge" class="badge"></span>
+            <button type="button" id="copyAll" class="ghost">전체 복사</button>
+            <button type="button" id="reset" class="ghost">다시 시작</button>
+          </div>
+        </div>
+        <div id="cards" class="cards"></div>
+      </section>
+    </main>
+
+    <footer class="page-foot">
+      <p>장면 분석은 Google Gemini로 처리되며, 결과 프롬프트는 선택한 영상 생성 도구에 붙여넣어 사용하세요.</p>
+    </footer>
+
+    <script src="/app.js"></script>
+  </body>
+</html>

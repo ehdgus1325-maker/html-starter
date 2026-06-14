@@ -1,96 +1,39 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ko">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <script defer src="/_vercel/insights/script.js"></script>
-    <link
-      rel="stylesheet"
-      href="https://cdn.jsdelivr.net/npm/@exampledev/new.css@1.1.2/new.min.css"
-    />
-    <title>Vercel HTML Starter</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/water.css@2/out/water.min.css" />
+    <link rel="stylesheet" href="/styles.css" />
+    <title>광고영상 클립 프롬프트 생성기</title>
     <meta
       name="description"
-      content="High-performance HTML based website template."
+      content="광고 영상 링크를 넣으면 주요 장면별 AI 영상생성 프롬프트를 자동으로 만들어 줍니다."
     />
   </head>
   <body>
-    <h1>Vercel HTML Starter</h1>
-    <p>
-      This template is a simple, but powerful single
-      <code>index.html</code> file deployed to
-      <a href="https://vercel.com">Vercel</a>. When your site is deployed, all
-      static assets (like HTML, JavaScript, CSS, images, and more) are deployed
-      globally to every
-      <a href="https://vercel.com/docs/concepts/edge-network/overview"
-        >Vercel Edge Network</a
-      >
-      region.
-    </p>
-    <h2>Simple, privacy-friendly analytics</h2>
-    <p>
-      Want to understand your visitor traffic? Vercel Analytics gives you
-      first-party, privacy-friendly traffic analytics for your HTML site. This
-      template is already configured using the following script:
-    </p>
-    <pre><code>&lt;script defer src="/_vercel/insights/script.js"&gt;&lt;/script&gt;</code></pre>
-    <p>
-      Learn more about
-      <a href="https://vercel.com/analytics">Vercel Analytics</a>.
-    </p>
-    <h2>Integrated with git</h2>
-    <p>
-      Deploying updates to your site is as simple as
-      <code>git push</code> thanks to Vercel's advanced
-      <a href="https://vercel.com/docs/concepts/git">Git Integration</a>.
-      Support for GitHub, GitLab, Bitbucket is zero-configuration, and with the
-      flexible Vercel CLI and API, you can integrate with any tool possible.
-    </p>
-    <p>
-      Learn more about
-      <a href="https://vercel.com/docs/concepts/git">Git Integration</a>.
-    </p>
-    <h2>Fast <code>gzip</code> compression</h2>
-    <p>
-      To help ensure the smallest possible file sizes for your static assets,
-      the Vercel Edge Network compresses files by default using
-      <code>gzip</code>. You can also optionally use
-      <code>brotli</code> compressesion if you prefer.
-    </p>
-    <p>
-      Learn more about
-      <a href="https://vercel.com/docs/concepts/edge-network/compression"
-        >compression</a
-      >.
-    </p>
-    <h2>Advanced routing configuration</h2>
-    <p>
-      Vercel gives you a variety of ways to configure the routing of your
-      website. For example, adding redirects, rewrites, or headers to your page.
-      While you can use <code>vercel.json</code> to define these through JSON,
-      you can also express your routing configuration as code using
-      <a href="https://vercel.com/docs/concepts/functions/edge-middleware"
-        >Vercel Edge Middleware</a
-      >.
-    </p>
-    <p>
-      Middleware runs before the
-      <a href="https://vercel.com/docs/concepts/edge-network/caching"
-        >Vercel Edge Network Cache</a
-      >, so you can configure routing exactly as your application needs. For
-      example, this template uses <code>middleware.js</code> defined in the root
-      of the repository to add additional security headers to the site:
-    </p>
-    <pre><code>referrer-policy: origin-when-cross-origin
-strict-transport-security: max-age=31536000; includeSubDomains; preload
-x-content-type-options: nosniff
-x-dns-prefetch-control: on
-x-frame-options: DENY</code></pre>
-    <p>
-      Learn more about
-      <a href="https://vercel.com/docs/concepts/functions/edge-middleware"
-        >Vercel Edge Middleware</a
-      >.
-    </p>
+    <header class="page-head">
+      <h1>🎬 광고영상 클립 프롬프트 생성기</h1>
+      <p class="lead">
+        전문 지식이 없어도 괜찮아요. 마음에 드는 광고 영상 링크를 넣으면 주요 장면별로 나눠
+        <strong>AI 영상생성 프롬프트</strong>를 만들어 드립니다. 내 제품 사진과 인물 레퍼런스를 올리면
+        그 제품과 인물이 그대로 등장하도록 반영해, 같은 느낌의 고퀄리티 광고를 직접 만들 수 있어요.
+      </p>
+    </header>
+    <main>
+      <div class="card">
+        <h2>이렇게 작동해요</h2>
+        <ol>
+          <li>분석할 광고 영상의 <strong>YouTube 링크</strong>를 넣거나 <strong>영상 파일</strong>을 업로드</li>
+          <li>내 <strong>제품 사진</strong>과 <strong>인물 레퍼런스</strong>를 올려요 (선택)</li>
+          <li>사용할 <strong>영상 생성 도구</strong>(Veo / Runway / Kling / Sora 등)를 선택</li>
+          <li>장면별 프롬프트를 <strong>영어·한국어</strong>로 받아 복사해서 사용</li>
+        </ol>
+        <p>
+          <a href="/app.html" class="upload-btn" style="font-weight: 700">시작하기 →</a>
+        </p>
+      </div>
+    </main>
   </body>
 </html>
