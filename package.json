@@ -1,5 +1,14 @@
 {
   "private": true,
+  "name": "video-clip-prompt-generator",
+  "description": "광고 영상 링크를 장면별 AI 영상생성 프롬프트로 변환하는 도구",
+  "scripts": {
+    "dev": "vercel dev",
+    "deploy": "vercel deploy"
+  },
+  "engines": {
+    "node": ">=18"
+  },
   "dependencies": {
     "@vercel/edge": "^0.1.2"
   }
